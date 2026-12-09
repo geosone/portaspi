@@ -1,4 +1,4 @@
-PORTASPI 0.6 - ASPI manager for parallel port drives and floppy tape
+PORTASPI 0.7 - ASPI manager for parallel port drives and floppy tape
 ====================================================================
 
 PORTASPI.SYS is an ASPI manager (device SCSIMGR$) for DOS.  It makes
@@ -13,6 +13,14 @@ Parallel port drives (nibble and PS/2 mode, the ZIP drives also EPP):
   - ATA hard disks and ATAPI drives behind an OnSpec 90c26, a Shuttle
     EPAT or EPIA, or Freecom's Power adapter and IQ cable
   - the Iomega Ditto tape drive (Ditto 2GB, Ditto Max)
+
+CD-ROM drives on the ISA interfaces of early CD-ROM kits and sound cards,
+with /C: (polled, without IRQ or DMA):
+  - Mitsumi (FX001, FX001D) on Mitsumi's interface (/C:MCD)
+  - Panasonic CR-562, CR-563 and CR-521, Creative CD-200, Funai CD200F and
+    TEAC CD-55A on the Panasonic interface of Creative's Sound Blaster
+    cards (/C:MKE) or on Panasonic's own card (/C:PANA)
+  - Sony CDU31A and CDU33A on Sony's or Creative's interface (/C:SONY)
 
 Floppy tape drives (QIC-117) on the floppy controller, with /F: QIC-80,
 QIC-3010 and QIC-3020 cartridges (and the Ditto's own, up to 7 GB) are
@@ -60,8 +68,9 @@ and in AUTOEXEC.BAT for the CD-ROM:
 Options
 -------
 
-  DEVICE=PORTASPI.SYS [/P:addr] [/M:NIBBLE|PS2|EPP] [/F[:unit]] [/T:s]
-                      [/ID:name] [/Q] [/V]
+  DEVICE=PORTASPI.SYS [/P:addr] [/M:NIBBLE|PS2|EPP] [/F[:unit]]
+                      [/C:MCD|MKE|PANA|SONY[,base]] [/T:s] [/ID:name]
+                      [/Q] [/V]
 
   /P:addr   parallel port base address in hex (default: the LPT ports in
             the BIOS data area, the first one with a drive)
@@ -70,6 +79,12 @@ Options
   /F:unit   also a floppy tape drive on drive select line unit (0-3,
             default 1, the B: line) of the floppy controller at 3F0h;
             PORTASPI then installs without a parallel port drive too
+  /C:type,base  also a CD-ROM drive on an ISA interface at port base
+            (hex): MCD Mitsumi (default 300), MKE the Panasonic interface
+            of a Sound Blaster (default 230), PANA Panasonic's own card
+            (default 340), SONY Sony's interface (default 340; Creative's
+            230).  It gets the first free SCSI ID; PORTASPI then installs
+            without a parallel port drive too
   /T:s      command timeout in seconds (default 15)
   /ID:name  ASPI manager id (default PORTASPI)
   /Q        quiet, /V verbose (shows the chip, port, mode and devices)

@@ -56,7 +56,7 @@
 
 %include "aspi.inc"
 
-%define VERSION_STR '0.6'
+%define VERSION_STR '0.7'
 
 STACK_SIZE      equ     0800h           ; BIOS IRQ handlers run on it too
 NTARGET         equ     7               ; SCSI IDs 0..6, the adapter is 7
